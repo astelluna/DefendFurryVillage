@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
@@ -12,6 +13,7 @@ public class AddressableUpdateManager : MonoBehaviour
     public static AddressableUpdateManager Instance { get; private set; }
 
     [SerializeField] ProgressBarUI progressBarUI;
+    [SerializeField] TextMeshProUGUI progressText;
 
     private void Awake()
     {
@@ -217,6 +219,7 @@ public class AddressableUpdateManager : MonoBehaviour
                 $"{downloadHandle.PercentComplete * 100f:F1}%"
             );
             progressBarUI.SetImageRatio(downloadHandle.PercentComplete);
+            progressText.text = "다운로드 진행률:" + (Mathf.Round(downloadHandle.PercentComplete * 10000) / 100);
 
             yield return null;
         }
